@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe4e6, #fff1f2);
+      text-align: center;
+      color: #1f2937;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 14px 26px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: #fb7185;
+      color: white;
+      margin-top: 20px;
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 1.15rem;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background-color: #1f2937;
+      margin-left: 2px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Hey Bestie 😊</h1>
+
+    <button class="btn" onclick="startTyping()">
+      Open Surprise 💌
+    </button>
+
+    <div class="message" id="msg"></div>
+  </div>
+
+  <script>
+    const text =
+`Aapse baat karke sach mein din bohot better lagta hai.
+Udaas hota hoon toh mood bohot theek ho jata hai.
+
+Aapke saath baat karna mujhe genuinely bohot achha lagta hai,
+aur us waqt bas smile aa jaati hai.
+
+Aap mere liye sabse important ho.
+Aapse baat karna hamesha bohot achha lagta hai.
+
+kissi 😘😘`;
+
+    function startTyping() {
+      const msg = document.getElementById("msg");
+      msg.innerHTML = "";
+      let i = 0;
+
+      function type() {
+        if (i < text.length) {
+          msg.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, 35);
+        } else {
+          msg.innerHTML += "<span class='cursor'></span>";
+          burstHearts();
+        }
+      }
+
+      type();
+    }
+
+    function burstHearts() {
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+  </html>
